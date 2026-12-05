@@ -40,10 +40,10 @@ def fetch(path: str):
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as response:
-            return response.status, dict(response.headers), response.read().decode("utf-8", errors="replace")
+            return response.status, {k.lower(): v for k, v in response.headers.items()}, response.read().decode("utf-8", errors="replace")
     except HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")
-        return exc.code, dict(exc.headers), body
+        return exc.code, {k.lower(): v for k, v in exc.headers.items()}, body
     except (URLError, TimeoutError) as exc:
         return None, {}, str(exc)
 
@@ -51,7 +51,7 @@ def fetch(path: str):
 def report_headers(path: str, headers: dict[str, str]) -> None:
     print(f"{path}: response headers under diagnostic/security inspection:")
     for name in REPORTED_HEADERS:
-        print(f"{path}: {name}={headers.get(name)!r}")
+        print(f"{path}: {name}={headers.get(name.lower())!r}")
 
 
 def valid_response(path: str, status: int | None, headers: dict[str, str], body: str) -> list[str]:
@@ -65,11 +65,11 @@ def valid_response(path: str, status: int | None, headers: dict[str, str], body:
         canonical = re.search(r'<link\b[^>]*rel=[\"\']canonical[\"\'][^>]*href=[\"\']([^\"\']+)', body, re.I | re.S)
         if not canonical or not canonical.group(1).startswith(BASE + "/"):
             failures.append(f"{path}: missing/invalid canonical")
-    worker_header = headers.get("X-GNeMa-Worker")
+    worker_header = headers.get("x-gnema-worker")
     if worker_header != "active":
         failures.append(f"{path}: static security header marker is not active (got {worker_header!r})")
     for name in REQUIRED_HEADERS:
-        if name not in headers:
+        if name.lower() not in headers:
             failures.append(f"{path}: missing response header {name}")
     if path == "/" and "G-NeMa" not in body:
         failures.append("/: homepage content marker missing")
