@@ -12,8 +12,14 @@
   a11yStyle.textContent = `:focus-visible{outline:3px solid #8fc31f;outline-offset:3px} @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}`;
   document.head.appendChild(a11yStyle);
 
-  const menu = $('.menu');
   const nav = $('.nav');
+  let menu = $('.menu');
+  if (nav && !menu && nav.closest('header')) {
+    menu = document.createElement('button');
+    menu.className = 'menu';
+    menu.innerHTML = '<span></span><span></span><span></span>';
+    nav.after(menu);
+  }
   const navId = nav?.id || 'primary-navigation';
   const mobileQuery = window.matchMedia('(max-width: 900px)');
   const isMobile = () => mobileQuery.matches;
@@ -24,6 +30,7 @@
   }
 
   if (menu && nav) {
+    if (!menu.querySelector('span')) menu.innerHTML = '<span></span><span></span><span></span>';
     menu.setAttribute('aria-controls', navId);
     menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') || 'false');
     menu.setAttribute('type', 'button');
@@ -38,7 +45,7 @@
       nav.style.display = mobile ? (nextOpen ? 'flex' : 'none') : '';
       document.documentElement.classList.toggle('nav-open', nextOpen);
       document.body.classList.toggle('nav-open', nextOpen);
-      if (nextOpen && mobile) requestAnimationFrame(() => $('#primary-navigation a')?.focus());
+      if (nextOpen && mobile) requestAnimationFrame(() => $('a', nav)?.focus());
       if (returnFocus) menu.focus();
     };
 
@@ -75,7 +82,7 @@
   const firstContentImage = images.find((img) => !img.closest('header, footer'));
   if (firstContentImage) firstContentImage.loading = 'eager';
 
-  document.querySelectorAll('[data-contact]').forEach((a) => a.addEventListener('click', () => { location.href = '/contact.html'; }));
+  document.querySelectorAll('[data-contact]').forEach((a) => a.addEventListener('click', () => { location.href = '/contact'; }));
 
   window.gnemaAnalytics = window.gnemaAnalytics || {
     track(name, data = {}) {
@@ -98,7 +105,7 @@
       const researchLink = $$('a', nav).find((a) => a.getAttribute('href') === 'research/index.html');
       const architectureLink = document.createElement('a');
       architectureLink.href = '/architecture/'; architectureLink.textContent = 'Architecture'; architectureLink.dataset.track = 'header_architecture';
-      if (researchLink) researchLink.insertAdjacentElement('afterend', architectureLink); else nav.insertBefore(architectureLink, nav.querySelector('.btn') || null);
+      if (researchLink) researchLink.insertAdjacentElement('afterend', architectureLink); else nav.insertBefore(architectureLink, nav.querySelector(':scope > .btn') || null);
     }
     const actions = $('.hero .actions');
     if (actions && !actions.querySelector('a[href="/architecture/"]')) {
@@ -119,7 +126,7 @@
 
   if (nav) {
     const current = location.pathname.replace(/\/$/, '') || '/';
-    $('a[href]', nav).forEach((link) => {
+    $$('a[href]', nav).forEach((link) => {
       const raw = link.getAttribute('href') || '';
       if (!raw || raw.startsWith('#') || raw.startsWith('http')) return;
       const target = new URL(raw, location.href).pathname.replace(/\/$/, '') || '/';
@@ -130,28 +137,49 @@
   const siteIndex = [
     ['G-NeMa Home','Enterprise AI, autonomous agents and intelligent systems','/'],
     ['Products','TITAN, Multi-Agent Organization, Causal World Simulation and product portfolio','/products/'],
-    ['TITAN','Autonomous Database Intelligence and Protection','/products/titan/'],
-    ['Multi-Agent Organization','Coordinated AI agents for enterprise operations','/products/multi-agent-organization.html'],
-    ['Causal World Simulation','Causal reasoning, simulation and scenario intelligence','/products/causal-world-simulation.html'],
-    ['BankAI Nexus','Secure and scalable banking architecture','/products/bankai-nexus.html'],
-    ['Enterprise AI Operating Layer','Governed multi-agent enterprise infrastructure','/products/enterprise-ai-operating-layer.html'],
-    ['Knowledge Distillation & SFT','Smaller, efficient and enterprise-ready AI models','/products/knowledge-distillation.html'],
+    ['TITAN','Oracle database performance monitoring and SQL protection','/products/titan/'],
+    ['Multi-Agent Organization','Coordinated AI agents for enterprise operations','/products/multi-agent-organization'],
+    ['Causal World Simulation','Causal reasoning, simulation and scenario intelligence','/products/causal-world-simulation'],
+    ['BankAI Nexus','Secure and scalable banking architecture','/products/bankai-nexus'],
+    ['Enterprise AI Operating Layer','Governed multi-agent enterprise infrastructure','/products/enterprise-ai-operating-layer'],
+    ['Knowledge Distillation & SFT','Smaller, efficient and enterprise-ready AI models','/products/knowledge-distillation'],
+    ["AHAD-AGI", "Hierarchical adaptive reasoning with deterministic safety boundaries.", "/products/ahad-agi/"],
+    ["NemaGraph Ontology", "Actionable enterprise knowledge graph and operational digital twin.", "/products/nemagraph-ontology/"],
+    ["NemaApollo Fleet", "Distributed edge and air-gapped fleet orchestration.", "/products/nemaapollo-fleet/"],
+    ["NemaTwin Sim", "Counterfactual and scenario simulation for resilient operations.", "/products/nematwin-sim/"],
+    ["NemaShield Kinetic", "Defensive cyber-physical monitoring and infrastructure resilience.", "/products/nemashield-kinetic/"],
+    ["Q-Sentinel Mesh", "Post-quantum zero-trust governance for agent communication.", "/products/q-sentinel-mesh/"],
+    ["NemaCore Edge", "Local-first inference runtime for customer-controlled infrastructure.", "/products/nemacore-edge/"],
+    ["VeriFlow Sentinel", "Zero-trust inter-agent message validation and causal auditing.", "/products/veriflow-sentinel/"],
+    ["AegisDB Omni", "Governed relational and vector retrieval fabric for enterprise AI.", "/products/aegisdb-omni/"],
+    ["AgentTrace Zero", "Tamper-evident agent observability and execution replay.", "/products/agenttrace-zero/"],
+    ["ORBITALIS", "Space mission intelligence and resilient onboard decision support.", "/products/orbitalis"],
+    ["SENTINEL ORBIT", "Orbital awareness, satellite monitoring and fleet resilience.", "/products/sentinel-orbit"],
+    ["FORGE ROBOTICS", "Embodied AI for sensing, planning and safe supervised execution.", "/products/forge-robotics"],
+    ["ATLAS AUTONOMY", "Multi-robot coordination for supervised civilian and field applications.", "/products/atlas-robotics"],
+    ["AEGIS DEFENSE", "Defensive readiness, logistics and accountable decision support.", "/products/aegis-defense"],
+    ["SENTINEL CYBER", "AI-assisted cyber defense, investigations and continuity.", "/products/sentinel-cyber"],
+    ["Oracle database performance assessment", "TITAN slow SQL, pricing and workload review", "/assessment/titan"],
+    ["Engineering guides", "AI architecture, database operations and satellite planning", "/insights/"],
+    ["Slow SQL diagnosis", "Oracle execution plans, logical reads and wait time", "/insights/oracle-database-ai"],
+    ["Multi-agent workflow retries", "Approval, timeouts and duplicate actions", "/insights/multi-agent-ai"],
+    ["Satellite downlink planning", "ORBITALIS and space mission autonomy", "/insights/space-ai"],
     ['Solutions','Enterprise AI, automation, data and intelligent operations','/solutions/'],
     ['Industries','Industry-specific intelligent systems','/industries/'],
     ['Research','G-NeMa research and architecture thinking','/research/'],
-    ['Beyond AI','Autonomous intelligence, quantum, BCI, synthetic biology and frontier research','/beyond-ai.html'],
-    ['Autonomous Intelligence','Goal-driven agents, planning, execution and adaptation','/beyond/autonomous-intelligence.html'],
-    ['Agency Economy','Multi-agent coordination and machine-mediated workflows','/beyond/agency-economy.html'],
-    ['Quantum Computing','Quantum-classical computation and error correction','/beyond/quantum-computing.html'],
-    ['Neuromorphic Computing','Event-driven and brain-inspired computing','/beyond/neuromorphic-computing.html'],
-    ['Brain-Computer Interfaces','Neural interfaces, decoding and human-machine interaction','/beyond/brain-computer-interfaces.html'],
-    ['Cognitive Augmentation','Human-AI complementarity and decision support','/beyond/cognitive-augmentation.html'],
-    ['Synthetic Biology','AI-assisted biological design and autonomous experimentation','/beyond/synthetic-biology.html'],
-    ['DNA Data Storage','Molecular information storage and retrieval','/beyond/dna-data-storage.html'],
-    ['Bioconvergence','AI, biology, materials, nanotechnology and robotics','/beyond/bioconvergence.html'],
-    ['Engagement','Assessment, pilot, managed and enterprise engagement models','/pricing.html'],
-    ['About G-NeMa','Company, mission and operating model','/about.html'],
-    ['Contact G-NeMa','Start a conversation with G-NeMa','/contact.html']
+    ['Beyond AI','Autonomous intelligence, quantum, BCI, synthetic biology and frontier research','/beyond-ai'],
+    ['Autonomous Intelligence','Goal-driven agents, planning, execution and adaptation','/beyond/autonomous-intelligence'],
+    ['Agency Economy','Multi-agent coordination and machine-mediated workflows','/beyond/agency-economy'],
+    ['Quantum Computing','Quantum-classical computation and error correction','/beyond/quantum-computing'],
+    ['Neuromorphic Computing','Event-driven and brain-inspired computing','/beyond/neuromorphic-computing'],
+    ['Brain-Computer Interfaces','Neural interfaces, decoding and human-machine interaction','/beyond/brain-computer-interfaces'],
+    ['Cognitive Augmentation','Human-AI complementarity and decision support','/beyond/cognitive-augmentation'],
+    ['Synthetic Biology','AI-assisted biological design and autonomous experimentation','/beyond/synthetic-biology'],
+    ['DNA Data Storage','Molecular information storage and retrieval','/beyond/dna-data-storage'],
+    ['Bioconvergence','AI, biology, materials, nanotechnology and robotics','/beyond/bioconvergence'],
+    ['Engagement','Assessment, pilot, managed and enterprise engagement models','/pricing'],
+    ['About G-NeMa','Company, mission and operating model','/about'],
+    ['Contact G-NeMa','Start a conversation with G-NeMa','/contact']
   ];
 
   const searchOpen = () => {
@@ -162,7 +190,7 @@
     document.body.appendChild(layer);
     const input = $('.search-input', layer), results = $('.search-results', layer);
     const render = (q='') => {
-      const terms = q.toLowerCase().trim().split(/\\s+/).filter(Boolean);
+      const terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
       const ranked = siteIndex.map((item, i) => {
         const hay = item.join(' ').toLowerCase();
         let score = terms.reduce((s,t) => s + (hay.includes(t) ? (item[0].toLowerCase().startsWith(t) ? 5 : 2) : 0), 0);
@@ -170,12 +198,13 @@
       }).filter(x => !terms.length || x.score > 0).sort((a,b)=>b.score-a.score || a.i-b.i).slice(0,10);
       results.innerHTML = ranked.length ? ranked.map(x => '<a class="search-result" href="'+x.item[2]+'"><strong>'+x.item[0]+'</strong><span>'+x.item[1]+'</span></a>').join('') : '<div class="search-empty">No matching G-NeMa destination found.</div>';
     };
-    const close = () => { layer.remove(); };
+    const close = () => { layer.remove(); $('.site-search-trigger')?.focus(); };
     render();
     input.focus();
     input.addEventListener('input', () => render(input.value));
+    layer.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
     layer.addEventListener('click', e => { if(e.target === layer || e.target.closest('.search-close')) close(); });
-    input.addEventListener('keydown', e => { if(e.key === 'Escape') close(); if(e.key === 'Enter'){ const first=$('.search-result',layer); if(first) location.href=first.href; }});
+    input.addEventListener('keydown', e => { if(e.key === 'Enter'){ const first=$('.search-result',layer); if(first) location.href=first.href; }});
   };
 
   if (nav && !$('.site-search-trigger')) {
@@ -183,7 +212,7 @@
     trigger.className='site-search-trigger'; trigger.type='button'; trigger.setAttribute('aria-label','Search G-NeMa');
     trigger.innerHTML='Search <kbd>⌘K</kbd>';
     trigger.addEventListener('click', searchOpen);
-    nav.insertBefore(trigger, nav.querySelector('.btn') || null);
+    nav.insertBefore(trigger, nav.querySelector(':scope > .btn') || null);
   }
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='k') { e.preventDefault(); searchOpen(); }
@@ -194,8 +223,8 @@
     revealTargets.forEach((el,i)=>{ if(i>1) el.classList.add('reveal'); });
     const io = new IntersectionObserver(entries => entries.forEach(entry => {
       if(entry.isIntersecting){ entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
-    }), {rootMargin:'0px 0px -8% 0px',threshold:.08});
-    $('.reveal').forEach(el=>io.observe(el));
+    }), {rootMargin:'0px 0px -8% 0px',threshold:0});
+    $$('.reveal').forEach(el=>io.observe(el));
   }
 
   if (!$('.to-top')) {
