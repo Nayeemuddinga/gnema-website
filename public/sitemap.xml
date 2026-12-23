@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://gnema.in/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://gnema.in/about</loc>
@@ -13,51 +13,51 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/assessment/titan.html</loc>
+    <loc>https://gnema.in/assessment/titan</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gnema.in/beyond/agency-economy</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/beyond/agency-economy.html</loc>
+    <loc>https://gnema.in/beyond/autonomous-intelligence</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/beyond/autonomous-intelligence.html</loc>
+    <loc>https://gnema.in/beyond/bioconvergence</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/beyond/bioconvergence.html</loc>
+    <loc>https://gnema.in/beyond/brain-computer-interfaces</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/beyond/brain-computer-interfaces.html</loc>
+    <loc>https://gnema.in/beyond/cognitive-augmentation</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/beyond/cognitive-augmentation.html</loc>
+    <loc>https://gnema.in/beyond/dna-data-storage</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/beyond/dna-data-storage.html</loc>
+    <loc>https://gnema.in/beyond/neuromorphic-computing</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/beyond/neuromorphic-computing.html</loc>
+    <loc>https://gnema.in/beyond/quantum-computing</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/beyond/quantum-computing.html</loc>
+    <loc>https://gnema.in/beyond/synthetic-biology</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/beyond/synthetic-biology.html</loc>
+    <loc>https://gnema.in/beyond-ai</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/beyond-ai.html</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
-    <loc>https://gnema.in/contact.html</loc>
+    <loc>https://gnema.in/contact</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
@@ -65,7 +65,7 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/development-status.html</loc>
+    <loc>https://gnema.in/development-status</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
@@ -73,39 +73,39 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/insights/ai-cybersecurity.html</loc>
+    <loc>https://gnema.in/insights/ai-cybersecurity</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/insights/defense-ai.html</loc>
+    <loc>https://gnema.in/insights/defense-ai</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/insights/enterprise-ai.html</loc>
+    <loc>https://gnema.in/insights/enterprise-ai</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://gnema.in/insights/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gnema.in/insights/multi-agent-ai</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gnema.in/insights/oracle-database-ai</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gnema.in/insights/robotics-ai</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/insights/multi-agent-ai.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://gnema.in/insights/space-ai</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/insights/oracle-database-ai.html</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
-    <loc>https://gnema.in/insights/robotics-ai.html</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
-    <loc>https://gnema.in/insights/space-ai.html</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
-    <loc>https://gnema.in/pricing.html</loc>
+    <loc>https://gnema.in/pricing</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
@@ -113,11 +113,11 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/privacy.html</loc>
+    <loc>https://gnema.in/privacy</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/products/aegis-defense.html</loc>
+    <loc>https://gnema.in/products/aegis-defense</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
@@ -133,35 +133,35 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/products/atlas-robotics.html</loc>
+    <loc>https://gnema.in/products/atlas-robotics</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/products/bankai-nexus.html</loc>
+    <loc>https://gnema.in/products/bankai-nexus</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/products/causal-world-simulation.html</loc>
+    <loc>https://gnema.in/products/causal-world-simulation</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/products/enterprise-ai-operating-layer.html</loc>
+    <loc>https://gnema.in/products/enterprise-ai-operating-layer</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/products/forge-robotics.html</loc>
+    <loc>https://gnema.in/products/forge-robotics</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://gnema.in/products/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gnema.in/products/knowledge-distillation</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/products/knowledge-distillation.html</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
-    <loc>https://gnema.in/products/multi-agent-organization.html</loc>
+    <loc>https://gnema.in/products/multi-agent-organization</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
@@ -185,7 +185,7 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/products/orbitalis.html</loc>
+    <loc>https://gnema.in/products/orbitalis</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
@@ -193,11 +193,11 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/products/sentinel-cyber.html</loc>
+    <loc>https://gnema.in/products/sentinel-cyber</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://gnema.in/products/sentinel-orbit.html</loc>
+    <loc>https://gnema.in/products/sentinel-orbit</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
@@ -218,14 +218,6 @@
   </url>
   <url>
     <loc>https://gnema.in/terms/</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
-    <loc>https://gnema.in/terms.html</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
-    <loc>https://gnema.in/thank-you.html</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
