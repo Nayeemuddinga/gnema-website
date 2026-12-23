@@ -140,7 +140,7 @@ const points=P.map(p=>{
   $('#nodes').appendChild(node);return node;
 });
 function drawMap(){
-  if(!ctx)return;
+  if(!ctx || !canvas.getClientRects().length)return;
   const w=sky.clientWidth,h=sky.clientHeight,r=Math.min(devicePixelRatio||1,2);
   if(!w||!h)return;
   canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);
@@ -197,20 +197,50 @@ new ResizeObserver(drawMap).observe(sky);
 document.fonts.ready.then(drawMap);
 const clean=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,'');
 function searchMatch(p,q){
-  const index=[p.name,p.desc,p.status,...p.caps,catNames[p.cat],p.id===21?'knowledge distillation and supervised fine tuning':'',[4,11,20].includes(p.id)?'RAG retrieval augmented generation':'',p.id===0?'Oracle DBA tuning':''].join(' ');
+  const index=[p.name,p.desc,p.status,...p.caps,catNames[p.cat],p.id===21?'knowledge distillation and supervised fine tuning':'',[4,11,20].includes(p.id)?'RAG retrieval augmented generation':'',p.id===0?'Oracle DBA tuning SQL performance monitoring assessment slow queries':p.id===13?'satellite downlink operations':''].join(' ');
   return q.toLowerCase().split(/\s+/).every(t=>clean(index).includes(clean(t)));
 }
+// Keep product links in the document. Filters and comparison enhance those links.
+const productRows = [...$$('#product-grid .row')];
+const emptyResults = document.createElement('p');
+emptyResults.className = 'empty';
+emptyResults.textContent = 'No results. Try a different search or reset the filters.';
+$('#product-grid').append(emptyResults);
+productRows.forEach(row=>{
+  const p=P[Number(row.dataset.id)];
+  if(!p)return;
+  const preview=document.createElement('button');
+  preview.className='quick-look';
+  preview.dataset.product=String(p.id);
+  preview.setAttribute('aria-label','Preview '+p.name);
+  preview.textContent='Preview';
+  preview.setAttribute('aria-haspopup','dialog');
+  const label=document.createElement('label');
+  label.className='tick';
+  label.title='Select for comparison';
+  const choice=document.createElement('input');
+  choice.type='checkbox';
+  choice.className='choice';
+  choice.value=String(p.id);
+  choice.setAttribute('aria-label','Compare '+p.name);
+  choice.onchange=()=>toggleChoice(p.id);
+  label.append(choice);
+  row.append(preview,label);
+  if(demoIDs.includes(p.id)){
+    const link=row.querySelector('a span');
+    link.insertAdjacentHTML('beforeend','<span class="has-demo" title="Demo available">'+icon('play')+'</span>');
+  }
+});
 function render(){
   const term=$('#search').value.trim(),box=$('#product-grid');
   const list=byCategory(category).filter(p=>searchMatch(p,term));
+  const visible=new Set(list.map(p=>p.id));
+  productRows.forEach(row=>{row.hidden=!visible.has(Number(row.dataset.id))});
+  emptyResults.hidden=!!list.length;
   $$('#domains button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===category));
   $('#result-count').textContent=(category==='all'?'All domains':catNames[category])+' · '+list.length+(list.length===1?' product':' products');
   $('#show-all').hidden=category==='all'&&!term;
-  box.innerHTML=list.map(p=>`<div class="row">
-    <button data-product="${p.id}"><span>${p.name}${demoIDs.includes(p.id)?'<span class="has-demo" title="Demo available">'+icon('play')+'</span>':''}</span><small>${p.desc}</small></button>
-    <label class="tick" title="Select for comparison"><input class="choice" type="checkbox" value="${p.id}" aria-label="Compare ${p.name}"></label></div>`).join('')||'<p class="empty">No matches here. Try another keyword or reset the filters.</p>';
   box.scrollTop=0;
-  $$('.choice').forEach(el=>el.onchange=()=>toggleChoice(+el.value));
   syncChoices();drawMap();
 }
 function setCategory(c,reset=true){category=c;if(reset)$('#search').value='';render()}
