@@ -2,6 +2,7 @@
 """Deterministic quality gates for the static G-NeMa site."""
 from __future__ import annotations
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
 
@@ -64,11 +65,15 @@ def check_target(rel: str, path: Path, href: str, errors: list[str], kind: str =
     except ValueError:
         errors.append(f'{rel}: {kind} escapes site root: {href}'); return
     if target_path.is_dir(): target_path /= 'index.html'
-    if not target_path.exists(): errors.append(f'{rel}: broken local {kind}: {href}')
+    elif kind == 'link' and not target_path.suffix and not target.endswith('/') and not target_path.exists():
+        # Cloudflare Workers Static Assets resolves /about to /about.html.
+        target_path = target_path.with_suffix('.html')
+    if not target_path.is_file(): errors.append(f'{rel}: broken local {kind}: {href}')
 
 def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
+    canonical_pages = set()
     for path in HTML_FILES:
         if any(part in IGNORED for part in path.parts): continue
         p = Parser(); rel = path.relative_to(SITE_ROOT).as_posix()
@@ -85,6 +90,8 @@ def main() -> int:
         if not p.canonical: errors.append(f'{rel}: missing canonical')
         elif not re.fullmatch(r'https://gnema\.in(?:/.*)?', p.canonical): errors.append(f'{rel}: canonical is not on https://gnema.in/: {p.canonical}')
         if p.h1 != 1: errors.append(f'{rel}: expected exactly one H1, found {p.h1}')
+        if p.canonical and 'noindex' not in (p.robots or '').lower():
+            canonical_pages.add(p.canonical)
         if not p.jsonld and rel not in {'thank-you.html','404.html'}: warnings.append(f'{rel}: missing JSON-LD')
         seen_ids = set()
         for item in p.ids:
@@ -98,6 +105,16 @@ def main() -> int:
         if not required_file.exists(): errors.append(f'{required_file.relative_to(SITE_ROOT)}: required file missing')
     if (SITE_ROOT/'sitemap.xml').exists():
         sitemap = (SITE_ROOT/'sitemap.xml').read_text(encoding='utf-8')
+        locations = [node.text or '' for node in ET.fromstring(sitemap).iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        if len(locations) != len(set(locations)): errors.append('sitemap.xml: duplicate URL')
+        for url in sorted(set(locations) - canonical_pages):
+            errors.append(f'sitemap.xml: no indexable canonical page for {url}')
+        for url in sorted(canonical_pages - set(locations)):
+            errors.append(f'sitemap.xml: missing canonical URL {url}')
+        for url in locations:
+            if url.endswith('.html'): errors.append(f'sitemap.xml: redirecting URL {url}')
+            elif url.startswith('https://gnema.in/'):
+                check_target('sitemap.xml', SITE_ROOT/'index.html', url[len('https://gnema.in'):], errors)
         if 'https://gnema.in/' not in sitemap: errors.append('sitemap.xml: homepage missing')
         if re.search(r'<loc>[^<]+</loc>\s*<lastmod>[^<]*</lastmod>', sitemap) is None: warnings.append('sitemap.xml: verify lastmod format and freshness')
     if (SITE_ROOT/'robots.txt').exists():
