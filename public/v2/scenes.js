@@ -1,7 +1,7 @@
 'use strict';
 const scenes = [
-  {section:'Galactic Nexus of Machines',title:['Sovereign','intelligence.'],
-    text:'G-NeMa builds AI for enterprises, robotics and space missions. Keep control of your data, models and decisions.',
+  {section:'Galactic Nexus of Machines',title:['Sovereign','AI systems.'],
+    text:'G-NeMa builds enterprise AI, robotics and space systems. Investigate slow Oracle queries, trace decisions or plan a satellite downlink.',
     cta:'Explore products',preview:'Try a demo',demo:0,group:'all'},
   {section:'FORGE Robotics & ATLAS Autonomy',title:['Supervised','robotics.'],
     text:'Explore how machines can plan inspections, coordinate a fleet and pause for human approval.',
